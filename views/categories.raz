@@ -1,0 +1,49 @@
+@{
+    Model.title="Category management";
+    const categories = Model.categories;
+}
+@section nav {
+    Html.partial("_nav", {authenticated:true, role:"admin"})
+}
+<div>
+    <h1 style="width:97.5%; margin: 20px auto; text-align:center; color:#0f172a;">Categories</h1>
+    
+    <div class="right">
+        <a href="/create-category"><i class="bi bi-plus"></i> Add New Category</a>
+    </div>
+
+    <table class="tbl">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Subcategories</th>
+                <th style="width: 100px; text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @for(var i=0;i<categories.length;i++){
+            <tr>
+                 <td style="vertical-align: middle; font-weight:500;">@categories[i].categoryname</td>
+                 <td style="vertical-align: middle;">
+                    @if(categories[i].subs && categories[i].subs.length > 0) {
+                        <span>@categories[i].subs</span>
+                    } else {
+                        <span style="color: #999; font-style: italic;">No subcategories</span>
+                    }
+                 </td>
+                 <td style="vertical-align: middle; text-align: center;">
+                    <div style="display: flex; justify-content: center; gap: 8px;">
+                        <a href="/edit-category?id=@categories[i]._id" class="small-btn" style="background-color: #f59e0b;" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        <a href="/delete-category?id=@categories[i]._id" class="small-btn" onclick="return confirm('Warning: Deleting this category might affect products linked to it. Continue?')" title="Delete">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                 </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

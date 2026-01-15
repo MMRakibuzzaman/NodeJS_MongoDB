@@ -1,0 +1,104 @@
+@{
+     Model.title="Edit Product";
+     const categories = Model.categories;
+     const p = Model.product;
+}
+@section nav {
+    Html.partial("_nav", {authenticated:true, role:"admin"})
+}
+<div class="form-container">
+    <h1>Edit Product</h1>
+    <form enctype="multipart/form-data" method="post" action="/update-product">
+        <input type="hidden" name="id" value="@p._id" />
+
+        <div class="fld">
+            <label>Name</label>
+            <input type="text" name="name" class="ctrl" value="@p.name" />
+        </div>
+        <div class="fld">
+            <label>Price</label>
+            <input type="text" name="price" class="ctrl" value="@p.price" />
+        </div>
+         <div class="fld">
+            <label>Description</label>
+            <input type="text" name="description" class="ctrl" value="@p.description" />
+        </div>
+        <div class="fld">
+            <label>Current Picture</label>
+            <img src="/images/@p.picture" style="width:50px; border-radius:4px;" />
+        </div>
+        <div class="fld">
+            <label>New Picture</label>
+            <input type="file" name="picture" class="ctrl" />
+        </div>
+        
+        <div class="fld">
+            <label>Category</label>
+            <select name="categoryid" id="categoryid" class="ctrl-select">
+                <option value="">Select one</option>
+                @for(var i=0;i<categories.length;i++){
+                    <option value="@categories[i]._id" @(categories[i]._id.toString() == p.categoryid ? "selected" : "")>
+                        @categories[i].categoryname
+                    </option>
+                }
+            </select>
+        </div>
+        
+        <div class="fld">
+            <label>SubCategory</label>
+            <select name="subcategoryid" id="subcategoryid" class="ctrl-select" data-selected="@p.subcategoryid">
+                 <option value="@p.subcategoryid" selected>Loading...</option>
+            </select>
+        </div>
+        
+        <div class="fld">
+            <label></label>
+            @if(p.featured){
+                <label><input type="checkbox" name="featured" checked /> Featured</label>
+            }
+            @if(!p.featured){
+                <label><input type="checkbox" name="featured" /> Featured</label>
+            }
+        </div>
+         <div class="fld">
+            <label></label>
+             <label><button type="submit" class="btn primary">Update Product</button></label>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="/scripts/jquery.js"></script>
+    <script>
+        $(()=>{
+            function loadSubCategories(cid, selectedSubId) {
+                if(!cid) return;
+
+                $.ajax({
+                    method: 'get',
+                    url: '/get-sub-categories?cid='+cid,
+                    dataType:'json',
+                    success: r => {
+                       $("#subcategoryid").html(""); // Clear list
+                       $("#subcategoryid").append('<option value="">Select One</option>');
+                       
+                       if(r.length){
+                        for(var i=0; i<r.length; i++){
+                            let isSelected = (r[i].id == selectedSubId) ? "selected" : "";
+                            $("#subcategoryid").append(`<option value='${r[i].id}' ${isSelected}>${r[i].subcategoryname}</option>`)
+                        }
+                       }
+                    }
+                });
+            }
+
+            let initialCid = $("#categoryid").val();
+            let initialSubId = $("#subcategoryid").data("selected");
+            loadSubCategories(initialCid, initialSubId);
+
+            $("#categoryid").change(function(){
+                let cid = $(this).val();
+                loadSubCategories(cid, null);
+            });
+        });
+    </script>
+}

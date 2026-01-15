@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "692bbd3b221adce931391fd4"
+  },
+  "categoryname": "Cricket",
+  "subcategories": [
+    {
+      "subcategoryname": "Bats",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2fea"
+      }
+    },
+    {
+      "subcategoryname": "Balls",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2feb"
+      }
+    },
+    {
+      "subcategoryname": "Helmets",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2fec"
+      }
+    },
+    {
+      "subcategoryname": "Bags",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2fed"
+      }
+    },
+    {
+      "subcategoryname": "Pads",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2fee"
+      }
+    },
+    {
+      "subcategoryname": "Gloves",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2fef"
+      }
+    },
+    {
+      "subcategoryname": "Uniforms",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2ff0"
+      }
+    },
+    {
+      "subcategoryname": "Accessories",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2ff1"
+      }
+    },
+    {
+      "subcategoryname": "Shoes",
+      "default": [],
+      "_id": {
+        "$oid": "692bc444e7e578d88e7c2ff2"
+      }
+    }
+  ],
+  "__v": 1
+}]

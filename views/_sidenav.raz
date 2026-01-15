@@ -1,0 +1,22 @@
+<div class="sidenav" id="mySidenav">
+    <div class="sidenav-header">
+        <span>Categories</span>
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+    </div>
+    <ul>
+        @for(var i=0; i<Model.categories.length;i++){ <li>
+            <span class="link-icon">
+                <a href="#">@Model.categories[i].categoryname</a>
+                <span class="r bi bi-chevron-right"></span>
+                <span class="d bi bi-chevron-down" style="display: none;"></span>
+            </span>
+            <ul style="display: none">
+                @for(var j=0; j<Model.categories[i].subcategories.length;j++){ <li><a
+                        href="/?c=@Model.categories[i]._id&s=@Model.categories[i].subcategories[j]._id">@Model.categories[i].subcategories[j].subcategoryname</a>
+                    </li>
+                    }
+            </ul>
+            </li>
+            }
+    </ul>
+</div>

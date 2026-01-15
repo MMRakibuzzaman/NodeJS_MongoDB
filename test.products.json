@@ -1,0 +1,117 @@
+[{
+  "_id": {
+    "$oid": "692bc14d8667de352c20cad1"
+  },
+  "name": "GM Zelos Narrow Cricket Bat",
+  "price": 17900,
+  "description": "An English Willow practice bat with a narrow blade, designed to enhance hand-eye coordination for improved middling of the ball.",
+  "picture": "eohw3xqu40c4pcfd4p1y114t6.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2fea",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc18b8667de352c20cad3"
+  },
+  "name": "SF County Max Cricket Ball - WHITE - Senior Size",
+  "price": 1700,
+  "description": "The SF County Max Cricket Ball features alum-tanned leather construction with a cork/rubber center, designed specifically for American playing conditions with water-resistant properties for consistent performance.",
+  "picture": "jsjr2l2z4bcmz6mavprdi1bk7.png",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2feb",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc48ee7e578d88e7c2fff"
+  },
+  "name": "Hundred TerraField Cricket Shoes",
+  "price": 6100,
+  "description": "A high-stability cricket shoe featuring a carbon fiber support plate and durable vegan leather construction, designed for dynamic movement and injury prevention on the field.",
+  "picture": "xz1e74hetc1rc831z1yzw5aig.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2ff2",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc503e7e578d88e7c3001"
+  },
+  "name": "Shrey Star 2.0 Steel Cricket Helmet",
+  "price": 3200,
+  "description": "It is designed for top-tier protection with a focus on player safety, comfort, and customizable fit. It boasts a durable ABS outer shell, EVA foam padding for cushioning, and a quick-release buckle for ease of adjustment.",
+  "picture": "x6ul8d0yuohk68o9m7kjuea19.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2fec",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc55de7e578d88e7c3003"
+  },
+  "name": "MRF Grand 3.0 Cricket Kit Bag ",
+  "price": 6000,
+  "description": "A spacious wheeled duffel bag featuring dedicated internal bat pockets and a separate shoe compartment for organized transport of cricket equipment.",
+  "picture": "lxh86q9lb6u2j13e7nbw90fue.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2fed",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc5d6e7e578d88e7c3005"
+  },
+  "name": "Kookaburra 6.1 T20 Batting Pad",
+  "price": 6500,
+  "description": "A functional and accessible batting pad, providing foundational protection for T20 players new to the game or those at the entry level.",
+  "picture": "d1xifz0g3ix9apg9di1ducr9k.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2fee",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc63be7e578d88e7c3007"
+  },
+  "name": "SS Batting Gloves",
+  "price": 5500,
+  "description": "Professional-grade batting gloves offering a balanced combination of lightweight protection, flexibility, and superior comfort for the modern batsman.",
+  "picture": "dmbj4xczq1imufknbpjpa87k8.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2fef",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bc6b9e7e578d88e7c3009"
+  },
+  "name": "SG TOURNAMENT BLACK FULL Stumps",
+  "price": 4000,
+  "description": "Competition-standard cricket stumps set featuring six black-painted hardwood stumps with brass ferrules and four precision-crafted bails. Manufactured to official dimensions with specialized black finish for enhanced visibility in varying light conditions.",
+  "picture": "t520szhohpncey7mlob6klvr1.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2ff1",
+  "featured": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "692bcadadea03777ab3f7e01"
+  },
+  "name": "Bangladesh Half Sleeve ODI New Polo Cricket Jersey",
+  "price": 500,
+  "description": "Wear it while supporting Bangladesh team from the stands or your comfy couch at home.",
+  "picture": "fjwhuy9xavpc6sfz0yin39qef.jpg",
+  "categoryid": "692bbd3b221adce931391fd4",
+  "subcategoryid": "692bc444e7e578d88e7c2ff0",
+  "featured": true,
+  "__v": 0
+}]

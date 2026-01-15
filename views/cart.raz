@@ -1,0 +1,93 @@
+@{
+Model.title = "Cart";
+const carts = Model.carts;
+}
+@section nav {
+Html.partial("_nav", {authenticated:Model.authenticated, role:Model.role})
+}
+<div>
+    <h1 style="width:97.5%; margin: 20px auto; text-align:center; color:#0f172a;">Your cart</h1>
+
+    <table class="tbl">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Unit price</th>
+                <th>Quantity</th>
+                <th>Sub total</th>
+                <th>...</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(var i=0;i<carts.length;i++){ <tr>
+                <td>@carts[i].productname</td>
+                <td>@carts[i].price</td>
+                <td><input type="number" min="1" data-cart="@carts[i]._id" data-user="@carts[i].userid"
+                        data-product="@carts[i].productid" style="width:60px; padding:5px;" value="@carts[i].quantity"
+                        class="qty" /></td>
+                <td>@(carts[i].price*carts[i].quantity)</td>
+                <td><button data-cart="@carts[i]._id" class="small-btn" type="button"><i
+                            class="bi bi-trash"></i></button></td>
+                </tr>
+                }
+        </tbody>
+    </table>
+
+    <div style="display:flex; justify-content:space-between; width:97.5%; margin:20px auto;">
+        <a href="/" class="medium-btn" style="text-decoration:none; background-color: #64748b;">
+            <i class="bi bi-arrow-left"></i> Continue shopping
+        </a>
+
+        <a href="/checkout" class="medium-btn" style="border:0; text-align:center; text-decoration:none;">
+            Check out <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+</div>
+@section Scripts {
+<link rel="stylesheet" href="/scripts/snackbar/js-snackbar.min.css" />
+<script src="/scripts/jquery.js"></script>
+<script src="/scripts/snackbar/js-snackbar.js"></script>
+<script>
+    $(() => {
+        $(".qty").change(function () {
+            let uid = $(this).data('user');
+            let pid = $(this).data('product');
+            let cid = $(this).data('cart');
+            let q = $(this).val();
+
+            if (q < 1) { q = 1; $(this).val(1); }
+
+            let p = $(this).parent().prev().text();
+            $(this).parent().next().text(Number(q) * Number(p));
+
+            $.ajax({
+                method: 'get',
+                url: `/update-cart?p=${pid}&q=${q}&u=${uid}&c=${cid}`,
+                dataType: 'json',
+                success: r => {
+                    SnackBar({
+                        message: r.msg,
+                        position: "bl"
+                    })
+                }
+            })
+        });
+        $('.small-btn').click(function () {
+            let self = $(this);
+            let cid = $(this).data('cart');
+            $.ajax({
+                method: 'get',
+                url: `/del-cart-item?c=${cid}`,
+                dataType: 'json',
+                success: r => {
+                    console.log(r);
+                    if (r.success == true) {
+                        self.closest('tr').remove();
+                    }
+                }
+            })
+        });
+    });
+</script>
+}

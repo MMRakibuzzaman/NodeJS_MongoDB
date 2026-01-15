@@ -1,0 +1,115 @@
+@{
+    Model.title = "Home";
+    const categories = Model.categories;
+    const products = Model.products;
+}
+@section nav {
+    Html.partial("_nav", {authenticated:Model.authenticated, role:Model.role})
+}
+
+<div class="col-1-3">
+
+    <div>
+        <button class="btn primary" onclick="toggleNav()" style="margin-bottom:10px; width:100%">
+            <i class="bi bi-filter"></i> Filter / Categories
+        </button>
+
+        @Html.partial("_sidenav", {categories: categories})
+    </div>
+
+    <div>
+        <div class="container" style="padding-bottom: 20px; background: transparent;">
+            <div class="banner" style="border-radius: 12px; height: 280px;">
+                <div class="banner-text">
+                    <h2>LEVEL UP YOUR GAME</h2>
+                    <h1>GEAR DROP</h1>
+                    <marquee class="mark" style="border-radius: 0 0 12px 12px;">Don't stay on the bench - Flat 20% Upto 50% Off All Products
+                    </marquee>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-box">
+            @for(var i=0; i<products.length;i++){ <div class="card">
+                <img style="width:100%" src="/images/@products[i].picture" />
+                <div class="card-body">
+                    <h3 class="card-title">@products[i].name</h3>
+                    <div class="card-text">
+                        <p>@products[i].description</p>
+                        <p style="text-align:right;font-weight:500;">Price ৳ @products[i].price</p>
+                        <p style="text-align:right;margin-top:1rem;">
+                            <button data-pid="@products[i]._id" class="cart-btn">Add to cart</button>
+                        </p>
+                    </div>
+                </div>
+        </div>
+        }
+    </div>
+</div>
+</div>
+
+@section Scripts {
+<link rel="stylesheet" href="/scripts/snackbar/js-snackbar.min.css" />
+<script src="/scripts/jquery.js"></script>
+<script src="/scripts/snackbar/js-snackbar.js"></script>
+<script>
+function toggleNav() {
+    var nav = document.getElementById("mySidenav");
+    
+    if (nav.style.width === "250px") {
+        nav.style.width = "0";
+        nav.style.padding = "0";
+    } else {
+        nav.style.width = "250px";
+        nav.style.padding = "";
+    }
+}
+
+    $(() => {
+        $('.link-icon').click(function () {
+            let self = $(this);
+            let d = self.find('.d');
+            let r = self.find('.r');
+            d.toggle();
+            r.toggle();
+            self.next().toggle();
+        });
+
+        $('.cart-btn').click(function () {
+            let id = $(this).data('pid');
+            $.ajax({
+                method: 'get',
+                url: '/addcart?id=' + id,
+                dataType: 'json',
+                success: r => {
+                    SnackBar({
+                        message: r.msg,
+                        position: "bl"
+                    })
+                }
+            })
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const currentCatId = params.get("c");
+
+        if (currentCatId) {
+            let activeLinks = $(`a[href*='c=${currentCatId}']`);
+
+            if (activeLinks.length > 0) {
+                let subMenu = activeLinks.closest("ul");
+                subMenu.show();
+
+                let header = subMenu.prev(".link-icon");
+                header.find('.r').hide();
+                header.find('.d').show();
+
+                let currentSubId = params.get("s");
+                if (currentSubId) {
+                    $(`a[href*='s=${currentSubId}']`).css("color", "#f97316");
+                }
+            }
+        }
+    });
+</script>
+}

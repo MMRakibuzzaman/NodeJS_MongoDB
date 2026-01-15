@@ -1,0 +1,22 @@
+<nav class="nav">
+    <a href="/" style="text-decoration: none;">
+        <span class="brand">Sport<sup>Shop</sup></span>
+    </a>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/cart"><i class="bi bi-cart"></i> Cart</a></li>
+
+        @if(Model.authenticated){
+        if(Model.role == "admin"){
+        <li><a href="/admin">Admin Panel</a></li>
+        }
+        <li><a href="/logout">Logout</a></li>
+        }
+
+        @if(!Model.authenticated){
+        <li><a href="/register">Register</a></li>
+        <li><a href="/login">Login</a></li>
+        }
+    </ul>
+</nav>
