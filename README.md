@@ -1,7 +1,7 @@
 # Node.js & MongoDB REST API
 
 ## 📌 Project Overview
-A backend RESTful API built with **Node.js**, **Express**, and **MongoDB**. This application handles data persistence for [describe what your project does, e.g., a Task Manager] using a NoSQL document database.
+A backend RESTful API built with **Node.js**, **Express**, and **MongoDB**. This application handles data persistence for using a NoSQL document database.
 
 It demonstrates the use of Mongoose for schema modeling and provides a structured API for frontend consumption.
 
